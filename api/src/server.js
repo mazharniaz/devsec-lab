@@ -20,21 +20,14 @@ app.post('/api/login', (req, res) => {
     return res.status(400).json({ error: 'email and password are required' });
   }
 
-  const exists = db
-    .prepare(`SELECT id FROM users WHERE email = '${email}'`)
-    .get();
-  if (!exists) {
-    return res.status(404).json({ error: 'User not found' });
-  }
-
   const user = db
     .prepare(
       `SELECT id, email, role FROM users
-       WHERE email = '${email}' AND password = '${hashPassword(password)}'`
+       WHERE email = ? AND password = ?`
     )
-    .get();
+    .get(email, hashPassword(password));
   if (!user) {
-    return res.status(401).json({ error: 'Wrong password' });
+    return res.status(401).json({ error: 'Invalid email or password' });
   }
 
   const token = jwt.sign({ sub: user.id, role: user.role }, JWT_SECRET);
