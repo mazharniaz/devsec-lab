@@ -10,23 +10,23 @@ const post = async (port, body) =>
   });
 
 test('valid login still returns 200', async () => {
-  const server = app.listen(0); // 0 = koi bhi free port
+  const email = process.env.SEED_ADMIN_EMAIL;
+  const password = process.env.SEED_ADMIN_PASSWORD;
+  const server = app.listen(0);
   const { port } = server.address();
-  const res = await post(port, {
-    email: 'admin@shop.local',
-    password: 'Winter2026!',
-  });
+  const res = await post(port, { email, password });
   server.close();
   assert.equal(res.status, 200);
 });
 
 test('login is rate limited after too many failed attempts', async () => {
+  const email = process.env.SEED_ADMIN_EMAIL;
   const server = app.listen(0);
   const { port } = server.address();
 
   let blocked = false;
   for (let i = 0; i < 25; i++) {
-    const res = await post(port, { email: 'sara@shop.local', password: 'wrong' });
+    const res = await post(port, { email, password: 'definitely-wrong' });
     if (res.status === 429) {
       blocked = true;
       break;

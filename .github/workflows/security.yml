@@ -54,4 +54,6 @@ jobs:
       - name: Run tests
         env:
           JWT_SECRET: test-secret
+          SEED_ADMIN_EMAIL: admin@shop.local
+          SEED_ADMIN_PASSWORD: ${{ secrets.SEED_ADMIN_PASSWORD }}
         run: npm test
