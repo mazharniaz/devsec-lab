@@ -1,8 +1,9 @@
 import { DatabaseSync } from 'node:sqlite';
-import { createHash } from 'node:crypto';
+import bcrypt from 'bcrypt';
 
-export const hashPassword = (password) =>
-  createHash('md5').update(password).digest('hex');
+const saltRounds = 10;
+
+export const hashPassword = (password) => bcrypt.hashSync(password, saltRounds);
 
 export const db = new DatabaseSync(':memory:');
 

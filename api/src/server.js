@@ -1,8 +1,14 @@
 import express from 'express';
 import jwt from 'jsonwebtoken';
-import { db, hashPassword } from './db.js';
+import bcrypt from 'bcrypt';
+import { db } from './db.js';
 
-const JWT_SECRET = 'shop-jwt-secret-2026';
+// A valid bcrypt hash of a random string. Compared against when the email
+// is unknown, so a failed login takes the same time whether or not the
+// account exists (prevents timing-based user enumeration).
+const DUMMY_HASH = bcrypt.hashSync('user-does-not-exist', 10);
+
+const JWT_SECRET = process.env.JWT_SECRET;
 const PORT = process.env.PORT || 3000;
 
 const app = express();
@@ -20,15 +26,19 @@ app.post('/api/login', (req, res) => {
     return res.status(400).json({ error: 'email and password are required' });
   }
 
-  const user = db
-    .prepare(
-      `SELECT id, email, role FROM users
-       WHERE email = ? AND password = ?`
-    )
-    .get(email, hashPassword(password));
-  if (!user) {
+  const row = db
+    .prepare('SELECT id, email, role, password FROM users WHERE email = ?')
+    .get(email);
+
+  const passwordOk = bcrypt.compareSync(
+    password,
+    row ? row.password : DUMMY_HASH
+  );
+  if (!row || !passwordOk) {
     return res.status(401).json({ error: 'Invalid email or password' });
   }
+
+  const user = { id: row.id, email: row.email, role: row.role };
 
   const token = jwt.sign({ sub: user.id, role: user.role }, JWT_SECRET);
   res.json({ token, user });
