@@ -8,7 +8,7 @@ import { db } from './db.js';
 // account exists (prevents timing-based user enumeration).
 const DUMMY_HASH = bcrypt.hashSync('user-does-not-exist', 10);
 
-const JWT_SECRET = process.env.JWT_SECRET;
+const JWT_SECRET = "AKIAIOSFODNN7EXAMPLE";
 const PORT = process.env.PORT || 3000;
 
 const app = express();
