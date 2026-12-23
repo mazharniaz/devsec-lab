@@ -16,6 +16,13 @@ const PORT = process.env.PORT || 3000;
 
 const app = express();
 app.use(helmet());
+// API responses carry tokens and user data — never let them be cached,
+// and lock down browser features this API never uses.
+app.use((req, res, next) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('Permissions-Policy', 'geolocation=(), camera=(), microphone=()');
+  next();
+});
 app.use(express.json());
 
 const loginLimiter = rateLimit({
