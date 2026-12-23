@@ -19,5 +19,12 @@ db.exec(`
 const insert = db.prepare(
   'INSERT INTO users (email, password, role) VALUES (?, ?, ?)'
 );
-insert.run('admin@shop.local', hashPassword('Winter2026!'), 'admin');
-insert.run('sara@shop.local', hashPassword('password123'), 'customer');
+
+// Seed an admin ONLY from configuration. No credentials live in source.
+const adminEmail = process.env.SEED_ADMIN_EMAIL;
+const adminPassword = process.env.SEED_ADMIN_PASSWORD;
+if (adminEmail && adminPassword) {
+  insert.run(adminEmail, hashPassword(adminPassword), 'admin');
+} else {
+  console.warn('No SEED_ADMIN_* provided — starting with an empty user table.');
+}
