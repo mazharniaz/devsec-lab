@@ -1,6 +1,7 @@
 import express from 'express';
 import jwt from 'jsonwebtoken';
 import bcrypt from 'bcrypt';
+import helmet from 'helmet';
 import { db } from './db.js';
 
 // A valid bcrypt hash of a random string. Compared against when the email
@@ -12,6 +13,7 @@ const JWT_SECRET = process.env.JWT_SECRET;
 const PORT = process.env.PORT || 3000;
 
 const app = express();
+app.use(helmet());
 app.use(express.json());
 
 app.get('/health', (req, res) => {
@@ -20,7 +22,7 @@ app.get('/health', (req, res) => {
 
 app.post('/api/login', (req, res) => {
   const { email, password } = req.body ?? {};
-  console.log(`login attempt: email=${email} password=${password}`);
+  console.log(`login attempt: email=${email}`);
 
   if (!email || !password) {
     return res.status(400).json({ error: 'email and password are required' });
@@ -40,7 +42,9 @@ app.post('/api/login', (req, res) => {
 
   const user = { id: row.id, email: row.email, role: row.role };
 
-  const token = jwt.sign({ sub: user.id, role: user.role }, JWT_SECRET);
+  const token = jwt.sign({ sub: user.id, role: user.role }, JWT_SECRET, {
+    expiresIn: '15m',
+  });
   res.json({ token, user });
 });
 
