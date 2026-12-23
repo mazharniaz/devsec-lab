@@ -39,3 +39,19 @@ jobs:
       - run: npm ci
       - name: npm audit (SCA)
         run: npm audit --audit-level=high
+  
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - run: npm ci
+      - name: Run tests
+        env:
+          JWT_SECRET: test-secret
+        run: npm test

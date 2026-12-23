@@ -5,11 +5,13 @@
   "description": "Training API for a DevSecOps lab. Intentionally insecure - never deploy.",
   "type": "module",
   "scripts": {
-    "start": "nodemon src/server.js"
+    "start": "nodemon src/server.js",
+    "test": "node --test"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
     "express": "^4.21.2",
+    "express-rate-limit": "^8.7.6",
     "helmet": "^9.0.0",
     "jsonwebtoken": "^9.0.2"
   },
