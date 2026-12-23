@@ -5,8 +5,8 @@
   "description": "Training API for a DevSecOps lab. Intentionally insecure - never deploy.",
   "type": "module",
   "scripts": {
-    "start": "nodemon src/server.js",
-    "test": "node --test"
+    "start": "nodemon --env-file-if-exists=.env src/server.js",
+    "test": "node --env-file-if-exists=.env --test"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
