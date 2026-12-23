@@ -2,6 +2,8 @@ import express from 'express';
 import jwt from 'jsonwebtoken';
 import bcrypt from 'bcrypt';
 import helmet from 'helmet';
+import rateLimit from 'express-rate-limit';
+import { fileURLToPath } from 'node:url';
 import { db } from './db.js';
 
 // A valid bcrypt hash of a random string. Compared against when the email
@@ -16,11 +18,20 @@ const app = express();
 app.use(helmet());
 app.use(express.json());
 
+const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 20, // allow 20 failed attempts per IP per window
+  skipSuccessfulRequests: true, // only count failures, so real users aren't locked out
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Too many login attempts, please try again later' },
+});
+
 app.get('/health', (req, res) => {
   res.json({ status: 'ok' });
 });
 
-app.post('/api/login', (req, res) => {
+app.post('/api/login', loginLimiter, (req, res) => {
   const { email, password } = req.body ?? {};
   console.log(`login attempt: email=${email}`);
 
@@ -57,6 +68,11 @@ app.get('/api/me', (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`API listening on http://localhost:${PORT}`);
-});
+const isMain = process.argv[1] === fileURLToPath(import.meta.url);
+if (isMain) {
+  app.listen(PORT, () => {
+    console.log(`API listening on http://localhost:${PORT}`);
+  });
+}
+
+export { app };
