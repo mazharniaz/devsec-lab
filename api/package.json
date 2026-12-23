@@ -1,0 +1,14 @@
+{
+  "name": "devsec-lab-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Training API for a DevSecOps lab. Intentionally insecure - never deploy.",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

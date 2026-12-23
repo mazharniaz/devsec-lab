@@ -1,0 +1,30 @@
+Ana walks through a structured 10-phase DevSecOps roadmap plus a portfolio project by tracing an application from its first commit to production, asking at each step how it can be attacked and stopped automatically (0:39-1:26).
+
+Core Mindsets & Takeaways
+Shift left with automated guardrails: Embed security across planning, coding, testing, building, deployment, and production rather than treating it as a late release check (1:36-2:25).
+Not typically a true entry-level role: Most engineers transition from DevOps, cloud, SRE, software development, or cybersecurity, though beginners can build foundations in order (2:27-2:40).
+Prioritize risk over noise: Focus on exploitability, exposure, and fixes rather than chasing every alert or collecting unapplied certificates (7:15-7:26, 12:43-13:00).
+Roadmap Steps
+Learn what you are protecting: Master Linux CLI, permissions, services, logs, and networking basics (IPs, ports, TCP/UDP, DNS, TLS, subnets, firewalls) (2:40-3:35).
+Learn to automate: Use Git workflows (branches, PRs, code reviews), Bash, and Python for APIs, JSON/YAML, and remediation scripts (3:35-4:18).
+Build your security brain: Learn CIA triad, authN vs. authZ, least privilege, encryption, hashing, threat modeling, and OWASP Top 10 (4:18-5:10).
+Choose one cloud, not three: Go deep in AWS, Azure, or GCP—covering IAM, network security, encryption/KMS, audit logging/detection, and shared responsibility (5:10-6:04).
+Make infrastructure reviewable: Use Infrastructure as Code (starting with Terraform) and enforce policy checks before deployment (6:05-6:45).
+Secure the container: Build lean, non-root Docker images without secrets and scan images for vulnerabilities (6:46-7:27).
+Build a security pipeline: Integrate secret scanning, SAST, SCA, IaC scanning, container scanning, and DAST into CI/CD with clear failure thresholds (7:28-8:27).
+Add Kubernetes security: Learn core primitives first, then harden clusters with RBAC, network policies, security contexts, admission controls, and external secrets (8:28-9:14).
+Remove permanent secrets: Use a secrets manager and favor workload identities and short-lived credentials over long-lived keys (9:14-9:54).
+Assume prevention will fail: Set up logs, metrics, traces, alerts, and incident response (preparation through post-incident review) with tested automation (9:55-10:42).
+Tools Mentioned in the Video
+Version control & CI/CD: Git, GitHub Actions, GitLab CI, Jenkins, Azure DevOps (3:42-3:48, 7:31-7:33).
+IaC & IaC scanners: Terraform, CloudFormation, Bicep; Checkov, Trivy (6:08-6:15, 6:29-6:30).
+Containers & image scanners: Docker; Grype, Snyk Container (6:48-6:53, 7:12-7:13).
+Pipeline security scanners: Gitleaks (secrets); Semgrep, SonarQube, Snyk Code (SAST); Dependabot, Snyk Open Source (SCA); OWASP ZAP (DAST) (7:40-8:02).
+Kubernetes & policy: Kubernetes, Helm; Kyverno, Gatekeeper, Open Policy Agent (8:35-8:42, 8:59-9:02).
+Secrets & observability: AWS Secrets Manager, Azure Key Vault, Google Secret Manager, HashiCorp Vault; Prometheus, Grafana, Elastic, Loki, SIEM tools (9:15-9:20, 10:07-10:10).
+Portfolio Project & README Steps
+Build a 3-tier app: Create a simple frontend, API, and database in GitHub, containerize it, provision cloud infrastructure with Terraform, and use a managed container service before adding Kubernetes later (10:47-11:06).
+Add security controls & chaos test: Include unit tests, secret/SAST/dependency/IaC/container/DAST checks, a secrets manager, centralized logging/monitoring, a policy blocker, and a safe simulated incident (such as attempting a public storage bucket) (11:06-11:32).
+Package for 2-minute hiring review: Put an architecture diagram, a 60–90 second demo video, a risk/control/tool/result table, failed-then-fixed pipeline screenshots, and trade-offs/improvements at the top of the README (11:36-12:04).
+
+Video Link: https://www.youtube.com/watch?v=T_UMoR88PC0
