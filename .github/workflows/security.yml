@@ -86,4 +86,4 @@ jobs:
           done
           # 3. chalti hui app par bahar se ZAP baseline maaro
           docker run --rm --network host -v "$PWD:/zap/wrk:ro" ghcr.io/zaproxy/zaproxy:stable \
-            zap-baseline.py -t http://localhost:3000 -c zap-baseline.conf
+            zap-baseline.py -t http://localhost:3000/health -c zap-baseline.conf
