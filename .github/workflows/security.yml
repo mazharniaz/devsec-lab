@@ -57,3 +57,33 @@ jobs:
           SEED_ADMIN_EMAIL: admin@shop.local
           SEED_ADMIN_PASSWORD: ${{ secrets.SEED_ADMIN_PASSWORD }}
         run: npm test
+
+  dast:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - run: npm ci
+      - name: Start app and run ZAP baseline
+        env:
+          JWT_SECRET: test-secret
+          SEED_ADMIN_EMAIL: admin@shop.local
+          SEED_ADMIN_PASSWORD: ${{ secrets.SEED_ADMIN_PASSWORD }}
+        run: |
+          # 1. app ko background mein start karo
+          node src/server.js &
+          # 2. ruko jab tak /health jawab na de
+          for i in $(seq 1 20); do
+            if curl -sf http://localhost:3000/health > /dev/null; then
+              echo "app is up"; break
+            fi
+            sleep 1
+          done
+          # 3. chalti hui app par bahar se ZAP baseline maaro
+          docker run --rm --network host -v "$PWD:/zap/wrk:ro" ghcr.io/zaproxy/zaproxy:stable \
+            zap-baseline.py -t http://localhost:3000/health -c zap-baseline.conf
