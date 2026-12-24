@@ -87,3 +87,14 @@ jobs:
           # 3. chalti hui app par bahar se ZAP baseline maaro
           docker run --rm --network host -v "$PWD:/zap/wrk:ro" ghcr.io/zaproxy/zaproxy:stable \
             zap-baseline.py -t http://localhost:3000/health -c zap-baseline.conf
+  container-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image
+        working-directory: api
+        run: docker build -t devsec-lab-api .
+      - name: Trivy image scan
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest \
+            image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 devsec-lab-api
